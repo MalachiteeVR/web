@@ -1,0 +1,82 @@
+/* MalachiteVR site-wide responsive layout
+   Loaded after page-specific styles so desktop styling remains intact. */
+*, *::before, *::after { box-sizing: border-box; }
+html { width: 100%; max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
+img, video, iframe, canvas, svg { max-width: 100%; }
+img, video { height: auto; }
+pre, code { max-width: 100%; }
+pre { overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; }
+table { max-width: 100%; }
+a, button { touch-action: manipulation; }
+input, textarea, select, button { max-width: 100%; }
+section, article, main, header, footer, .container, .content, .page, .page-content { min-width: 0; }
+.spec-table-wrap, .table-wrap, .table-responsive { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.spec-table-wrap table, .table-wrap table, .table-responsive table { min-width: 560px; }
+@media (max-width: 900px) {
+  .specs-grid, .about-grid, .projects-grid, .games-grid, .tiers-grid,
+  .process-steps, .offerings-grid, .usecases-grid, .app-grid,
+  .cards-grid, .builds-grid, .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .page-hero, .guide-hero, .hero, .content, main { max-width: 94%; }
+  .wide, .two-column, .split-layout { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  nav, .topnav {
+    width: 100% !important; max-width: 100% !important;
+    min-width: 0 !important; padding: 10px 3% !important;
+    gap: 8px !important; flex-wrap: wrap !important;
+  }
+  nav .nav-logo, .topnav .brand { flex: 0 0 100%; text-align: center; }
+  nav .nav-links {
+    display: flex !important; flex: 1 1 100%; width: 100%; max-width: 100%;
+    flex-wrap: nowrap !important; justify-content: flex-start !important;
+    gap: 6px !important; overflow-x: auto; overflow-y: hidden;
+    padding: 5px 2px 9px !important; margin: 0 !important;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  }
+  nav .nav-links li { flex: 0 0 auto; white-space: nowrap; }
+  nav .nav-links a { display: block; white-space: nowrap; padding: 7px 10px !important; }
+  nav > a:not(.nav-logo), .topnav > a:not(.brand) { flex: 0 0 auto; }
+  section, .page-hero, .guide-hero, .pc-banner, footer, .wip-bar,
+  .altcore-page, .content, main, .container {
+    width: 94% !important; max-width: 94% !important;
+  }
+  .specs-grid, .about-grid, .projects-grid, .games-grid, .tiers-grid,
+  .process-steps, .offerings-grid, .usecases-grid, .app-grid,
+  .cards-grid, .builds-grid, .features-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .pc-banner, .email-block, .hero-actions, .button-row, .flex-row {
+    flex-wrap: wrap !important; max-width: 100%;
+  }
+  h1 { font-size: clamp(2rem, 9vw, 3rem) !important; overflow-wrap: anywhere; }
+  h2 { font-size: clamp(1.55rem, 7vw, 2.25rem) !important; }
+  p, li, td, th { overflow-wrap: anywhere; }
+  .spec-card, .project-card, .game-card, .tier-card, .app-card,
+  .altcore-card, .step, .offering-card, .usecase-card {
+    min-width: 0 !important; max-width: 100%;
+  }
+  .spec-details { padding-left: 0; }
+  .spec-details li { gap: 8px; flex-wrap: wrap; }
+  .spec-details .label { max-width: 48%; }
+  .spec-details .val { max-width: 52%; overflow-wrap: anywhere; text-align: right; }
+  .spec-table-wrap, .table-wrap, .table-responsive { overflow-x: auto !important; }
+  table { font-size: 0.9em; }
+  th, td { padding: 8px !important; }
+  input, textarea, select { width: 100%; min-width: 0; font-size: 16px; }
+  button { min-height: 40px; }
+  footer { flex-wrap: wrap; gap: 10px; }
+  .toc { flex-wrap: wrap; gap: 8px; }
+  iframe { width: 100%; }
+}
+@media (max-width: 380px) {
+  nav .nav-links a { padding: 6px 8px !important; font-size: 0.95em; }
+  .spec-details li { display: block; }
+  .spec-details .label, .spec-details .val { display: block; max-width: 100%; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
